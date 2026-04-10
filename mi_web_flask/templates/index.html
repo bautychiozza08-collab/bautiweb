@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BautiWeb | Páginas Web</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo-wrap">
+            <div class="logo-icon">BW</div>
+            <div class="logo-text">
+                <span class="logo-main">BautiWeb</span>
+                <span class="logo-sub">Diseño web para negocios</span>
+            </div>
+        </div>
+
+        <nav class="nav">
+            <a href="#inicio">Inicio</a>
+            <a href="#beneficios">Beneficios</a>
+            <a href="#precios">Precios</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <span class="badge">Páginas web modernas para emprendedores</span>
+            <h1>Hacé que tu negocio se vea profesional y consiga más clientes</h1>
+            <p>
+                Diseño páginas web modernas, rápidas y pensadas para que
+                te contacten fácil por WhatsApp.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#contacto" class="btn btn-primary">Quiero mi página</a>
+                <a href="#precios" class="btn btn-secondary">Ver planes</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="beneficios" id="beneficios">
+        <div class="section-title">
+            <h2>¿Por qué tener una web?</h2>
+            <p>Tu marca se ve mejor, genera confianza y vende más.</p>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <div class="icon">🚀</div>
+                <h3>Más presencia</h3>
+                <p>Tu negocio se muestra de forma más seria, profesional y moderna.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">📱</div>
+                <h3>Lista para celular</h3>
+                <p>Tu página se adapta perfecto a celulares, tablets y compu.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">💬</div>
+                <h3>Más consultas</h3>
+                <p>Con botón de WhatsApp, tus clientes te escriben directo.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="precios" id="precios">
+        <div class="section-title">
+            <h2>Planes</h2>
+            <p>Elegí el plan que mejor va con tu emprendimiento.</p>
+        </div>
+
+        <div class="price-grid">
+            <div class="price-card">
+                <h3>Básico</h3>
+                <div class="price">$25.000</div>
+                <ul>
+                    <li>1 página</li>
+                    <li>Diseño responsive</li>
+                    <li>Botón de WhatsApp</li>
+                    <li>Entrega rápida</li>
+                </ul>
+                <a href="#contacto" class="btn btn-primary small">Lo quiero</a>
+            </div>
+
+            <div class="price-card featured">
+                <div class="popular">Más elegido</div>
+                <h3>Profesional</h3>
+                <div class="price">$50.000</div>
+                <ul>
+                    <li>Hasta 4 secciones</li>
+                    <li>Diseño personalizado</li>
+                    <li>Formulario de contacto</li>
+                    <li>Versión premium para celular</li>
+                </ul>
+                <a href="#contacto" class="btn btn-primary small">Lo quiero</a>
+            </div>
+
+            <div class="price-card">
+                <h3>Premium</h3>
+                <div class="price">$80.000</div>
+                <ul>
+                    <li>Diseño completo</li>
+                    <li>Secciones avanzadas</li>
+                    <li>Look más premium</li>
+                    <li>Soporte inicial</li>
+                </ul>
+                <a href="#contacto" class="btn btn-primary small">Lo quiero</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contacto">
+        <div class="contact-box">
+            <div class="contact-text">
+                <span class="mini-badge">Empezá hoy</span>
+                <h2>Pedime tu página</h2>
+                <p>
+                    Completá tus datos y te preparo el mensaje listo para
+                    enviármelo por WhatsApp.
+                </p>
+            </div>
+
+            <div class="form-card">
+                <form method="POST">
+                    <div class="input-group">
+                        <label for="nombre">Tu nombre</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="negocio">Tu emprendimiento</label>
+                        <input type="text" id="negocio" name="negocio" placeholder="Ej: Barbería, tienda, gimnasio" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary full">
+                        Generar mensaje
+                    </button>
+                </form>
+
+                {% if mensaje %}
+                    <div class="result-box">
+                        <p class="mensaje">{{ mensaje }}</p>
+
+                        {% if whatsapp_link %}
+                            <a href="{{ whatsapp_link }}" target="_blank" class="whatsapp-btn">
+                                💬 Enviarme por WhatsApp
+                            </a>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>© 2026 BautiWeb · Diseños web para negocios</p>
+    </footer>
+
+</body>
+</html>
